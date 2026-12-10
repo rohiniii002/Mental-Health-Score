@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindCare AI – Student Mental Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<header class="nav">
+  <a class="brand" href="#home"><span class="logo">M</span>MindCare AI</a>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="navLinks">
+    <a href="#features">Features</a>
+    <a href="#assessment">Assessment</a>
+    <a href="#tips">Wellness tips</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+
+<main>
+<!-- ===== A. Landing ===== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Understanding Student Mental Wellness Through AI</h1>
+    <p>MindCare AI looks at your sleep, screen time, study routine and stress, and asks a trained machine-learning model for a mental health score. It is an educational screening tool, not a diagnosis.</p>
+    <a class="btn primary" href="#assessment" id="startBtn">Get started</a>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="pulse"></div>
+    <p><b>12</b> inputs</p><p><b>4</b> short steps</p><p><b>0</b> data stored</p>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2>What MindCare AI looks at</h2>
+  <div class="grid3">
+    <div class="card"><h3>Digital habits</h3><p>Platform, purpose, daily hours and phone unlocks.</p></div>
+    <div class="card"><h3>Academic lifestyle</h3><p>How much time goes into study each day.</p></div>
+    <div class="card"><h3>Health indicators</h3><p>Sleep, physical activity and stress level.</p></div>
+  </div>
+</section>
+
+<!-- ===== B. Assessment form ===== -->
+<section id="assessment" class="wrap">
+  <h2>Student assessment</h2>
+  <div class="panel" id="formPanel">
+    <p class="step-label">Fill in all four sections, then submit.</p>
+
+    <form id="form" novalidate>
+      <fieldset class="step" data-title="Personal information">
+        <legend>Personal information</legend>
+        <label>Age <small>Between 10 and 100</small>
+          <input type="number" name="Age" min="10" max="100" step="1" required></label>
+        <label>Gender
+          <select name="Gender" required><option value="">Select…</option><option>Male</option><option>Female</option></select></label>
+        <label>Country <small>Countries outside this list are grouped as "Others" by the model</small>
+          <select name="CountrySel" id="countrySel" required><option value="">Select…</option>
+            <option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option>
+            <option>Germany</option><option>Mexico</option><option>Turkey</option><option>France</option><option value="__other">Other country…</option></select></label>
+        <label id="otherWrap" hidden>Your country
+          <input type="text" id="otherCountry" placeholder="e.g. Brazil"></label>
+        <label>Academic level
+          <select name="Academic_Level" required><option value="">Select…</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Digital usage habits">
+        <legend>Digital usage habits</legend>
+        <label>Most used platform
+          <select name="Most_Used_Platform" required><option value="">Select…</option>
+            <option>Facebook</option><option value="Linkdin">LinkedIn</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option>
+            <option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select></label>
+        <label>Main purpose of use
+          <select name="Purpose_Of_Use" required><option value="">Select…</option>
+            <option value="Networking,Education">Networking and education</option><option>Entertainment</option><option>News</option></select></label>
+        <label>Average daily usage <output data-for="Avg_Daily_Usage_Hours"></output> hours
+          <input type="range" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.5" value="4"></label>
+        <label>Phone unlocks per day <small>Roughly how many times you unlock your phone</small>
+          <input type="number" name="Daily_Unlocks" min="0" step="1" required></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Academic lifestyle">
+        <legend>Academic lifestyle</legend>
+        <label>Study hours per day <output data-for="Study_Hours"></output> hours
+          <input type="range" name="Study_Hours" min="0" max="24" step="0.5" value="4"></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Health and wellness">
+        <legend>Health and wellness</legend>
+        <label>Physical activity per day <output data-for="Physical_Activity_Hours"></output> hours
+          <input type="range" name="Physical_Activity_Hours" min="0" max="24" step="0.5" value="1"></label>
+        <label>Sleep per night <output data-for="Sleep_Hours_Per_Night"></output> hours
+          <input type="range" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.5" value="7"></label>
+        <label>Current stress level
+          <select name="Stress_Level" required><option value="">Select…</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select></label>
+      </fieldset>
+
+      <p class="error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="resetBtn">Reset form</button>
+        <span class="spacer"></span>
+        <button type="submit" class="btn primary" id="submitBtn">Submit assessment</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== C. Results ===== -->
+  <div class="panel" id="resultPanel" hidden>
+    <div class="loader" id="loader" hidden><div class="spinner"></div><p>Asking the model…</p></div>
+    <div id="resultBody" hidden>
+      <h3>Your predicted mental health score</h3>
+      <div class="score" id="scoreValue">–</div>
+      <div class="gauge" id="gauge" hidden><div id="gaugeFill"></div></div>
+      <p id="scoreText"></p>
+      <h4>Your inputs at a glance <small>(hours per day)</small></h4>
+      <div id="inputBars"></div>
+      <button class="btn primary" id="retakeBtn">Retake assessment</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== D. Recommendations ===== -->
+<section id="tips" class="wrap">
+  <h2>General wellness suggestions</h2>
+  <div class="grid3">
+    <div class="card"><h3>Sleep</h3><p>Keep a regular bedtime and wake time. Many students feel better with 7–9 hours.</p></div>
+    <div class="card"><h3>Screen usage</h3><p>Set a daily limit, silence non-essential notifications and keep phones away from bed.</p></div>
+    <div class="card"><h3>Physical activity</h3><p>A daily walk or stretch break helps focus and mood.</p></div>
+    <div class="card"><h3>Study-life balance</h3><p>Study in focused blocks with breaks, and protect time for friends and hobbies.</p></div>
+    <div class="card"><h3>Stress management</h3><p>Try slow breathing, short breaks, or talking to someone you trust.</p></div>
+    <div class="card note"><h3>Not medical advice</h3><p>These are general suggestions. If you feel overwhelmed, please talk to a counsellor or mental health professional.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>MindCare AI</b> – final-year engineering project. Built with scikit-learn, FastAPI, HTML, CSS and JavaScript.</p>
+  <p>This is an educational screening tool. It is not a clinical diagnosis or a replacement for a mental health professional. Your answers are sent only to your local API and are not stored by this page.</p>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
